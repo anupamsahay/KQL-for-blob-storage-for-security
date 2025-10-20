@@ -1,0 +1,67 @@
+Resources
+| where type =~ 'microsoft.storage/storageaccounts'
+| extend 
+    storageAccountName = name,
+    resourceGroup = resourceGroup,
+    location = location,
+    
+    // Security Configuration
+    supportsHttpsTrafficOnly = properties.supportsHttpsTrafficOnly,
+    minimumTlsVersion = properties.minimumTlsVersion,
+    allowBlobPublicAccess = properties.allowBlobPublicAccess,
+    allowSharedKeyAccess = properties.allowSharedKeyAccess,
+    allowCrossTenantReplication = properties.allowCrossTenantReplication,
+    
+    // Network Security
+    networkDefaultAction = properties.networkAcls.defaultAction,
+    networkBypass = properties.networkAcls.bypass,
+    hasVNetRules = array_length(properties.networkAcls.virtualNetworkRules) > 0,
+    hasIpRules = array_length(properties.networkAcls.ipRules) > 0,
+    
+    // Encryption
+    encryptionKeySource = properties.encryption.keySource,
+    blobEncrypted = properties.encryption.services.blob.enabled,
+    fileEncrypted = properties.encryption.services.file.enabled,
+    requireInfrastructureEncryption = properties.encryption.requireInfrastructureEncryption,
+    
+    // Data Protection
+    blobSoftDeleteEnabled = properties.deleteRetentionPolicy.enabled,
+    blobSoftDeleteDays = properties.deleteRetentionPolicy.days,
+    containerSoftDeleteEnabled = properties.containerDeleteRetentionPolicy.enabled,
+    containerSoftDeleteDays = properties.containerDeleteRetentionPolicy.days,
+    isVersioningEnabled = properties.isVersioningEnabled,
+    
+    // Private Endpoints
+    hasPrivateEndpoints = array_length(properties.privateEndpointConnections) > 0,
+    privateEndpointCount = array_length(properties.privateEndpointConnections),
+    
+    // Identity
+    identityType = identity.type,
+    
+    tags = tags
+| project 
+    storageAccountName,
+    resourceGroup,
+    location,
+    supportsHttpsTrafficOnly,
+    minimumTlsVersion,
+    allowBlobPublicAccess,
+    allowSharedKeyAccess,
+    allowCrossTenantReplication,
+    networkDefaultAction,
+    networkBypass,
+    hasVNetRules,
+    hasIpRules,
+    encryptionKeySource,
+    blobEncrypted,
+    fileEncrypted,
+    requireInfrastructureEncryption,
+    blobSoftDeleteEnabled,
+    blobSoftDeleteDays,
+    containerSoftDeleteEnabled,
+    containerSoftDeleteDays,
+    isVersioningEnabled,
+    hasPrivateEndpoints,
+    privateEndpointCount,
+    identityType,
+    tags
